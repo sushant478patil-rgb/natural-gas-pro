@@ -1,0 +1,268 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Natural Gas PRO</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #101827;
+  color: white;
+}
+header {
+  background: #17243a;
+  padding: 18px;
+  text-align: center;
+  border-bottom: 2px solid #16c784;
+}
+header h2 {
+  margin: 0;
+  color: #16c784;
+}
+header p {
+  margin: 6px 0 0;
+  color: #aab8cc;
+}
+.container {
+  padding: 15px;
+}
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 15px;
+}
+button {
+  border: 0;
+  border-radius: 8px;
+  padding: 10px 14px;
+  font-weight: bold;
+  cursor: pointer;
+}
+.lang {
+  background: #16c784;
+  color: #071b15;
+}
+.status {
+  color: #ffbd4a;
+  font-size: 12px;
+}
+.section-title {
+  color: #16c784;
+  margin: 22px 0 12px;
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+.card {
+  background: #1c2a40;
+  border: 1px solid #30415c;
+  border-radius: 12px;
+  padding: 15px;
+  min-width: 0;
+}
+.card h3 {
+  margin: 0 0 12px;
+  font-size: 14px;
+  color: #aab8cc;
+}
+.price {
+  font-size: 21px;
+  font-weight: bold;
+}
+.green { color: #16c784; }
+.red { color: #ff5b68; }
+.yellow { color: #ffbd4a; }
+.full {
+  grid-column: 1 / -1;
+}
+.signal {
+  text-align: center;
+  font-size: 20px;
+  padding: 20px;
+  color: #ffbd4a;
+}
+.info {
+  color: #aab8cc;
+  font-size: 12px;
+  line-height: 1.6;
+}
+footer {
+  text-align: center;
+  color: #8090a8;
+  padding: 25px 10px;
+  font-size: 12px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h2>⚡ NATURAL GAS PRO</h2>
+  <p>Professional Trading Dashboard</p>
+</header>
+
+<div class="container">
+
+  <div class="topbar">
+    <span class="status" id="status">● API NOT CONNECTED</span>
+    <button class="lang" onclick="toggleLanguage()" id="langBtn">
+      मराठी
+    </button>
+  </div>
+
+  <h3 class="section-title" id="marketTitle">
+    MARKET PRICES
+  </h3>
+
+  <div class="grid">
+
+    <div class="card">
+      <h3>MCX NATURAL GAS</h3>
+      <div class="price yellow">--</div>
+      <p class="info">Live price: Awaiting API</p>
+    </div>
+
+    <div class="card">
+      <h3>HENRY HUB (NYMEX)</h3>
+      <div class="price yellow">--</div>
+      <p class="info">Live price: Awaiting API</p>
+    </div>
+
+    <div class="card">
+      <h3>EMA 9</h3>
+      <div class="price">--</div>
+    </div>
+
+    <div class="card">
+      <h3>EMA 21</h3>
+      <div class="price">--</div>
+    </div>
+
+    <div class="card">
+      <h3>RSI (14)</h3>
+      <div class="price">--</div>
+    </div>
+
+    <div class="card">
+      <h3>VWAP</h3>
+      <div class="price">--</div>
+    </div>
+
+    <div class="card">
+      <h3>SUPERTREND</h3>
+      <div class="price yellow">WAITING</div>
+    </div>
+
+    <div class="card">
+      <h3>VOLUME</h3>
+      <div class="price">--</div>
+    </div>
+
+  </div>
+
+  <h3 class="section-title" id="signalTitle">
+    TRADING SIGNAL
+  </h3>
+
+  <div class="card full signal">
+    <div id="signal">WAITING FOR LIVE DATA</div>
+    <p class="info">No BUY / SELL recommendation until data is connected.</p>
+  </div>
+
+  <h3 class="section-title">RISK MANAGEMENT</h3>
+
+  <div class="grid">
+    <div class="card">
+      <h3>ENTRY PRICE</h3>
+      <div class="price">--</div>
+    </div>
+    <div class="card">
+      <h3>STOP LOSS</h3>
+      <div class="price red">--</div>
+    </div>
+    <div class="card">
+      <h3>TARGET 1</h3>
+      <div class="price green">--</div>
+    </div>
+    <div class="card">
+      <h3>TARGET 2</h3>
+      <div class="price green">--</div>
+    </div>
+  </div>
+
+  <h3 class="section-title">USA NATURAL GAS FUNDAMENTALS</h3>
+
+  <div class="grid">
+    <div class="card">
+      <h3>USA WEATHER</h3>
+      <div class="price yellow">--</div>
+    </div>
+    <div class="card">
+      <h3>HDD DATA</h3>
+      <div class="price yellow">--</div>
+    </div>
+    <div class="card">
+      <h3>EIA STORAGE</h3>
+      <div class="price yellow">--</div>
+    </div>
+    <div class="card">
+      <h3>LNG FEEDGAS</h3>
+      <div class="price yellow">--</div>
+    </div>
+  </div>
+
+  <h3 class="section-title">DATA CONNECTION</h3>
+  <div class="card full">
+    <p class="info">
+      Dhan API: Not Connected<br>
+      MCX Data: Not Connected<br>
+      Weather API: Not Connected<br>
+      EIA Data: Not Connected
+    </p>
+  </div>
+
+</div>
+
+<footer>
+  NATURAL GAS PRO © 2026<br>
+  Trading involves market risk. Use proper risk management.
+</footer>
+
+<script>
+let marathi = false;
+
+function toggleLanguage() {
+  marathi = !marathi;
+
+  document.getElementById("langBtn").innerText =
+    marathi ? "English" : "मराठी";
+
+  document.getElementById("marketTitle").innerText =
+    marathi ? "बाजार भाव" : "MARKET PRICES";
+
+  document.getElementById("signalTitle").innerText =
+    marathi ? "ट्रेडिंग संकेत" : "TRADING SIGNAL";
+
+  document.getElementById("signal").innerText =
+    marathi ? "लाईव्ह डेटा येण्याची प्रतीक्षा" :
+    "WAITING FOR LIVE DATA";
+
+  document.getElementById("status").innerText =
+    marathi ? "● API जोडलेली नाही" :
+    "● API NOT CONNECTED";
+}
+</script>
+
+</body>
+</html>
